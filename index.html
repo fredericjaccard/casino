@@ -117,6 +117,20 @@ button:not(:disabled):active{transform:scale(.96);filter:brightness(1.3)}
   #embark{grid-column:1;grid-row:3;margin:.07em auto .12em;min-height:max(40px,2.76em)}
 }
 </style>
+<style id="jackpot-layout">
+/* Une seule rangée. Réserver plus de place aux deux montants à cinq chiffres. */
+@container (aspect-ratio > 11/10) {
+  .prizes { grid-template-columns: .9fr 1.05fr 1.05fr 1.23fr }
+  .prizes > div { gap: .8cqw }
+  .prizes small { font-size: 1.7cqw }
+  .prizes strong { font-size: 3.03cqw }
+}
+/* En paysage presque carré, l’intitulé reste au-dessus du montant. */
+@container (max-aspect-ratio: 11/10) and (orientation: landscape) and (max-height: 500px) {
+  .prizes small { font-size: 2.55cqh }
+  .prizes strong { font-size: 4.2cqh }
+}
+</style>
 </head>
 <body>
 <main id="pass">
@@ -295,7 +309,7 @@ button:not(:disabled):active{transform:scale(.96);filter:brightness(1.3)}
     unlocked=true;
     document.removeEventListener('keydown',onKey);
     data.remove();
-    for(const link of document.head.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]')) next.head.appendChild(link.cloneNode(true));
+    for(const asset of document.head.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"],#jackpot-layout')) next.head.appendChild(asset.cloneNode(true));
     document.head.replaceWith(next.head);
     document.body.replaceWith(next.body);
     window.scrollTo(0,0);
